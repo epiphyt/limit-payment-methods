@@ -16,9 +16,8 @@ jobs:
     - uses: bahmutov/npm-install@v1
     - name: npm build
       run: npm run build
-    - run: mkdir ${{ github.event.repository.name }}-build && rsync -a --exclude-from='.github/exclude_list' . ${{ github.event.repository.name }}-build
-    - run: cd ${{ github.event.repository.name }}-build && zip -r ../${{ github.event.repository.name }}.zip * -x "${{ github.event.repository.name }}-build/*" && cd ..
-    - run: rm -rf ${{ github.event.repository.name }}-build
+    - run: mkdir -p "$RUNNER_TEMP/package/${{ github.event.repository.name }}" && rsync -a --exclude-from='.github/exclude_list' . "$RUNNER_TEMP/package/${{ github.event.repository.name }}"
+    - run: cd "$RUNNER_TEMP/package" && zip -r "$GITHUB_WORKSPACE/${{ github.event.repository.name }}.zip" ${{ github.event.repository.name }}
     - name: Deploy plugin to kittmedia.com
       uses: Burnett01/rsync-deployments@7.0.1
       with:
